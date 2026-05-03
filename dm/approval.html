@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approvals - HRFlow</title>
+    <link rel="stylesheet" href="approvals.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>HRFlow</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+            <a href="employees.html" class="nav-link">👥 Employees</a>
+            <a href="workflows.html" class="nav-link">⚙️ Workflows</a>
+            <a href="tasks.html" class="nav-link">✓ Tasks</a>
+            <a href="approvals.html" class="nav-link active">✔️ Approvals</a>
+            <a href="logs.html" class="nav-link">📋 Activity Logs</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h2>Approvals</h2>
+                <div class="header-actions">
+                    <button class="btn-header">Settings</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="content">
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <select class="filter-select">
+                    <option>All Approvals</option>
+                    <option>Pending</option>
+                    <option>Approved</option>
+                    <option>Rejected</option>
+                </select>
+
+                <select class="filter-select">
+                    <option>All Types</option>
+                    <option>Leave Request</option>
+                    <option>Promotion</option>
+                    <option>Salary Change</option>
+                    <option>Purchase Order</option>
+                </select>
+            </div>
+
+            <!-- TABLE (DATA WILL COME FROM BACKEND) -->
+            <div class="table-container">
+                <table class="approvals-table">
+
+                    <thead>
+                        <tr>
+                            <th>Request Type</th>
+                            <th>Submitted By</th>
+                            <th>Description</th>
+                            <th>Submitted Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Backend injects data here -->
+                    <tbody id="approvalsTableBody">
+                        <!-- JS will render rows here -->
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!-- Pagination (optional dynamic later) -->
+            <div class="pagination">
+                <button class="btn-pagination">← Previous</button>
+                <span class="pagination-info">Loaded from backend</span>
+                <button class="btn-pagination">Next →</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JS FILE -->
+    <script src="approvals.js"></script>
+
+</body>
+
+</html>

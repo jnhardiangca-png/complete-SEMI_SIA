@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks - HRFlow</title>
+    <link rel="stylesheet" href="tasks.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>HRFlow</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+            <a href="employees.html" class="nav-link">👥 Employees</a>
+            <a href="workflows.html" class="nav-link">⚙️ Workflows</a>
+            <a href="tasks.html" class="nav-link active">✓ Tasks</a>
+            <a href="approvals.html" class="nav-link">✔️ Approvals</a>
+            <a href="logs.html" class="nav-link">📋 Activity Logs</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h2>HR Tasks</h2>
+
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openModal()">+ Create Task</button>
+                    <button class="btn-header">Settings</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="content">
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="tab-button active">All Tasks</button>
+                <button class="tab-button">Pending</button>
+                <button class="tab-button">Completed</button>
+                <button class="tab-button">Overdue</button>
+            </div>
+
+            <!-- TASKS WILL BE LOADED FROM BACKEND HERE -->
+            <div class="tasks-list">
+                <!-- JS will inject tasks here -->
+            </div>
+
+        </main>
+    </div>
+    <!-- ================= TASK MODAL ================= -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+
+            <h2 id="taskModalTitle">Create Task</h2>
+
+            <form id="taskForm">
+
+                <input type="text" id="title" placeholder="Task Title" required>
+
+                <textarea id="description" placeholder="Description"></textarea>
+
+                <input type="text" id="assignedTo" placeholder="Assigned To">
+
+                <input type="date" id="dueDate">
+
+                <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Normal">Normal</option>
+                <option value="High">High</option>
+            </select>
+
+                <select id="status">
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Save</button>
+                    <button type="button" class="btn-header" onclick="closeModal()">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Backend-driven JS -->
+    <script src="tasks.js"></script>
+
+</body>
+
+</html>

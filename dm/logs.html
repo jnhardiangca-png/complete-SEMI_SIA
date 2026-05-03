@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Logs - HRFlow</title>
+    <link rel="stylesheet" href="logs.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>HRFlow</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+            <a href="employees.html" class="nav-link">👥 Employees</a>
+            <a href="workflows.html" class="nav-link">⚙️ Workflows</a>
+            <a href="tasks.html" class="nav-link">✓ Tasks</a>
+            <a href="approvals.html" class="nav-link">✔️ Approvals</a>
+            <a href="logs.html" class="nav-link active">📋 Activity Logs</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h2>Activity Logs</h2>
+                <div class="header-actions">
+                    <button class="btn-header">Settings</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="content">
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <input type="text" class="search-input" placeholder="Search activity logs...">
+
+                <select class="filter-select">
+                    <option>All Activities</option>
+                    <option>Employee Created</option>
+                    <option>Employee Updated</option>
+                    <option>Approval Made</option>
+                    <option>Task Completed</option>
+                    <option>Workflow Started</option>
+                </select>
+            </div>
+
+            <!-- TABLE (BACKEND WILL LOAD DATA HERE) -->
+            <div class="table-container">
+                <table class="logs-table">
+
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Resource</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Backend injects logs here -->
+                    <tbody id="logsTableBody">
+                        <!-- JS will render rows here -->
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!-- Pagination (optional later dynamic) -->
+            <div class="pagination">
+                <button class="btn-pagination">← Previous</button>
+                <span class="pagination-info">Loaded from backend</span>
+                <button class="btn-pagination">Next →</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="logs.js"></script>
+
+</body>
+
+</html>

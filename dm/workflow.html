@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflows - HRFlow</title>
+    <link rel="stylesheet" href="workflows.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>HRFlow</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="employees.html" class="nav-link">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Employees</span>
+            </a>
+            <a href="workflows.html" class="nav-link active">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Workflows</span>
+            </a>
+            <a href="tasks.html" class="nav-link">
+                <span class="nav-icon">✔️</span>
+                <span class="nav-text">Tasks</span>
+            </a>
+            <a href="approvals.html" class="nav-link">
+                <span class="nav-icon">✔️</span>
+                <span class="nav-text">Approvals</span>
+            </a>
+            <a href="logs.html" class="nav-link">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Activity Logs</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h2>HR Workflows</h2>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openModal()">+ Create Workflow</button>
+                    <button class="btn-header">Settings</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="content">
+
+            <!-- EMPTY GRID (JS WILL POPULATE) -->
+            <div class="workflows-grid" id="workflowsGrid"></div>
+
+        </main>
+    </div>
+    <!-- ================= WORKFLOW MODAL ================= -->
+    <div id="workflowModal" class="modal">
+        <div class="modal-content">
+
+            <h2 id="modalTitle">Create Workflow</h2>
+
+            <form id="workflowForm">
+
+                <input type="text" id="title" placeholder="Workflow Title" required>
+
+                <textarea id="description" placeholder="Description"></textarea>
+
+                <input type="number" id="steps" placeholder="Steps Count" required>
+
+                <input type="number" id="inProgress" placeholder="In Progress" required>
+
+                <select id="status">
+                <option value="Pending">Pending</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Save</button>
+                    <button type="button" class="btn-header" onclick="closeModal()">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+    <!-- CONNECT JS -->
+    <script src="workflows.js"></script>
+</body>
+
+</html>
